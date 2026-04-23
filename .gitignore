@@ -1,0 +1,11 @@
+*.o
+*.out
+*.exe
+reduction
+*.csv
+!docs/examples/*.csv
+*.png
+!docs/examples/*.png
+__pycache__/
+.vscode/
+.idea/
