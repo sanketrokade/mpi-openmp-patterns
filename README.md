@@ -15,7 +15,7 @@ Built and tested on a 3-node Virtual HPC Cluster. Intended as:
 | # | Pattern | Model | Status |
 |---|---------|-------|--------|
 | 01 | Reduction (sum) | MPI | ✅ done |
-| 02 | Parallel for (SAXPY) | OpenMP | ⏳ planned |
+| 02 | Parallel for (SAXPY) | OpenMP | ✅ done |
 | 03 | Prefix scan | MPI | ⏳ planned |
 | 04 | Broadcast (tree vs linear) | MPI | ⏳ planned |
 | 05 | Scatter / Gather | MPI | ⏳ planned |
@@ -30,16 +30,23 @@ Built and tested on a 3-node Virtual HPC Cluster. Intended as:
 ```
 mpi-openmp-patterns/
 ├── patterns/           # one directory per pattern
-│   └── 01-mpi-reduction/
-│       ├── README.md       # theory note + results
-│       ├── reduction.c     # the implementation(s)
+│   ├── 01-mpi-reduction/
+│   │   ├── README.md       # theory note + results
+│   │   ├── reduction.c     # the implementation(s)
+│   │   ├── Makefile
+│   │   └── run_benchmark.sh
+│   └── 02-openmp-saxpy/
+│       ├── README.md
+│       ├── saxpy.c
 │       ├── Makefile
 │       └── run_benchmark.sh
 ├── scripts/
-│   └── plot_results.py     # shared plotting harness
+│   ├── plot_results.py     # plots for pattern 01
+│   └── plot_saxpy.py       # plots for pattern 02
 ├── results/            # generated CSVs and PNG plots
 └── docs/
-    └── benchmarking.md     # how we measure, why, and what to trust
+    ├── benchmarking.md     # how we measure, why, and what to trust
+    └── examples/           # sample CSVs + plots from real runs
 ```
 
 ## Requirements
@@ -54,10 +61,15 @@ mpi-openmp-patterns/
 # build everything
 make
 
-# run the reduction benchmark on 4 processes, generate CSV + plot
+# Pattern 01: MPI reduction on 4 processes
 cd patterns/01-mpi-reduction
 ./run_benchmark.sh 4
 python3 ../../scripts/plot_results.py results.csv
+
+# Pattern 02: OpenMP SAXPY thread scaling
+cd ../02-openmp-saxpy
+./run_benchmark.sh
+python3 ../../scripts/plot_saxpy.py results.csv
 ```
 
 ## License

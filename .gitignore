@@ -2,6 +2,7 @@
 *.out
 *.exe
 reduction
+saxpy
 *.csv
 !docs/examples/*.csv
 *.png
